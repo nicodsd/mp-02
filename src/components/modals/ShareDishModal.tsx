@@ -3,6 +3,7 @@ import React, { useState, useRef, useEffect } from "react";
 import { X, Copy, Share2, Download, Check } from "lucide-react";
 import { QRCodeCanvas } from "qrcode.react";
 import Image from "next/image";
+import { slugify } from "@/src/utils/slugify";
 
 type ShareDishModalProps = {
   isOpen: boolean;
@@ -49,7 +50,7 @@ export default function ShareDishModal({
     }).format(val);
   };
 
-  const cleanSlug = restaurantSlug ? restaurantSlug.trim().replace(/\s+/g, "-") : "";
+  const cleanSlug = restaurantSlug ? slugify(restaurantSlug) : "";
   const shareUrl = typeof window !== "undefined"
     ? `${window.location.origin}/menu-digital/${cleanSlug}?dish=${food._id}`
     : `https://menudigital.com/menu-digital/${cleanSlug}?dish=${food._id}`;

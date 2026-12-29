@@ -278,7 +278,7 @@ export default function StoreEditModal({ user_id, menu, isOpen, setIsOpen, userP
                                                         <Field
                                                             id="location"
                                                             name="location"
-                                                            maxLength={20}
+                                                            maxLength={40}
                                                             type="text"
                                                             placeholder="Av. Alvear 123"
                                                             className="block w-full pl-8 pr-4 py-3 rounded-lg border border-gray-300 focus:ring-2 focus:ring-primary focus:border-primary outline-none transition-all resize-none"

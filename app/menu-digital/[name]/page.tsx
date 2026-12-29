@@ -58,7 +58,7 @@ export default async function Page({
         <PausedMenuNotice restaurantName={user?.data?.name} template={template} />
       )}
       {!isPaused && user?.data.plan !== "free" && activePromos.length > 0 && <PromosModal promos={activePromos} template={template} />}
-      {menus.length > 0 && <BranchesModal template={template} menus={menus} userName={user.data.name} />}
+      {menus.length > 0 && <BranchesModal template={template} menus={menus} userName={user.data.name} userSlug={user.data.slug} />}
       {!isPaused && user?.data?.whatsAppCart === true && (
         <MenuCookieConsentModal restaurantName={user?.data?.name} template={template} />
       )}

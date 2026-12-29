@@ -4,6 +4,7 @@ import React, { useState, useEffect, useCallback } from "react";
 import Image from "next/image";
 import { FaMapMarkerAlt, FaTimes } from "react-icons/fa";
 import { useRouter, usePathname } from "next/navigation";
+import { slugify } from "@/src/utils/slugify";
 
 interface MenuItem {
   _id?: string;
@@ -24,13 +25,15 @@ interface TemplateConfig {
 interface BranchesModalProps {
   menus: MenuItem[];
   userName: string;
+  userSlug?: string;
   template?: TemplateConfig;
 }
 
-export default function BranchesModal({ template, menus = [], userName }: BranchesModalProps) {
+export default function BranchesModal({ template, menus = [], userName, userSlug }: BranchesModalProps) {
   const [isOpen, setIsOpen] = useState(false);
   const router = useRouter();
   const pathname = usePathname();
+  const resolvedSlug = userSlug || slugify(userName);
 
   // Helper memoizado para generar la URL del menú de forma consistente
   const getMenuLink = useCallback(
@@ -38,13 +41,13 @@ export default function BranchesModal({ template, menus = [], userName }: Branch
       const isCentral = menu?.menuEnlisted === 0;
       const identifier =
         menu?.menuEnlisted ??
-        (menu?.location ? menu.location.replace(/\s+/g, "-") : menu._id);
+        (menu?.location ? slugify(menu.location) : menu._id);
 
       return isCentral
-        ? `/menu-digital/${userName}`
-        : `/menu-digital/${userName}/${identifier}`;
+        ? `/menu-digital/${resolvedSlug}`
+        : `/menu-digital/${resolvedSlug}/${identifier}`;
     },
-    [userName]
+    [resolvedSlug]
   );
 
   // Helper para comparar rutas de manera segura

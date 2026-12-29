@@ -154,7 +154,7 @@ export default function UserIndex({ foods, user, template, initialAnimateLogin }
         onClose={() => setSharingFood(null)}
         food={sharingFood}
         restaurantName={user.name}
-        restaurantSlug={user.name}
+        restaurantSlug={user.slug || user.name}
         template={template}
       />
 

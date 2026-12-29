@@ -7,6 +7,7 @@ import { useRouter, useParams, useSearchParams } from "next/navigation";
 import Image from "next/image";
 import Link from "next/link";
 import { URI } from "@/src/lib/const";
+import { slugify } from "@/src/utils/slugify";
 import BttnBack from "@/src/components/buttons/BttnBack";
 import PlanSelector from "@/src/components/AcordeonPlanRegister";
 import { OctagonX, Mail, KeyRound, Store } from "lucide-react";
@@ -44,11 +45,21 @@ const validationSchemas = [
   Yup.object({
     email: Yup.string().email("Email inválido").required("Ingrese un email"),
     password: Yup.string()
-      .min(6, "Mínimo 6 caracteres")
+      .min(8, "Mínimo 8 caracteres")
+      .matches(
+        /^(?=.*[a-z])(?=.*[A-Z])(?=.*\d)/,
+        "Debe incluir mayúscula, minúscula y número"
+      )
       .required("Ingrese una contraseña"),
     name: Yup.string()
-      .test("len", "Mínimo 3 caracteres", (val) => !val || val.length >= 3)
-      .test("len", "Máximo 25 caracteres", (val) => !val || val.length <= 25)
+      .trim()
+      .test("min-len", "Mínimo 3 caracteres", (val) => !val || val.trim().length >= 3)
+      .test("max-len", "Máximo 25 caracteres", (val) => !val || val.trim().length <= 25)
+      .test(
+        "valid-slug",
+        "Debe contener al menos 2 letras o números",
+        (val) => !val || slugify(val).length >= 2
+      )
       .required("Ingrese un nombre"),
   }),
   Yup.object({
@@ -384,8 +395,8 @@ export default function Register() {
                 const response = await fetch(`${URI}/auth/send-verification`, {
                   method: 'POST',
                   body: JSON.stringify({
-                    email: values.email,
-                    name: values.name,
+                    email: values.email.trim(),
+                    name: values.name.trim(),
                     password: values.password
                   }),
                   headers: {
@@ -507,6 +518,14 @@ export default function Register() {
                           className="text-xs mr-1 text-red-500 font-medium absolute"
                         />
                       </div>
+                      {values.name.trim().length > 0 && (
+                        <span className="text-xs text-gray-500 font-medium mt-1">
+                          Tu enlace será:{" "}
+                          <span className="font-mono text-gray-700">
+                            /menu-digital/{slugify(values.name) || "..."}
+                          </span>
+                        </span>
+                      )}
                     </div>
                     <div className="flex flex-col w-full mb-4">
                       <label
