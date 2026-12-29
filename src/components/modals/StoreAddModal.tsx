@@ -15,24 +15,33 @@ import {
 } from "react-icons/fa";
 
 // Esquema de validación para mantener la integridad de los datos
-const StoreSchema = Yup.object().shape({
+const StoreSchema = Yup.object({
     photo: Yup.mixed().nullable().optional(),
     cover: Yup.mixed().nullable().optional(),
-    location: Yup.string().optional(),
+    location: Yup.string().trim().max(40, "Máximo 40 caracteres").optional(),
     description: Yup.string()
-        .test("len", "Mínimo 5 caracteres", (val) => !val || val.length >= 5)
-        .test("len", `Máximo 40 caracteres`, (val) => !val || val.length <= 40)
+        .test("len", "Mínimo 5 caracteres", (val) => !val || val.trim().length >= 5)
+        .test("len", "Máximo 40 caracteres", (val) => !val || val.trim().length <= 40)
         .optional(),
-    schedule: Yup.string().optional(),
+    schedule: Yup.string().trim().max(50, "Máximo 50 caracteres").optional(),
     instagram: Yup.string().optional(),
     facebook: Yup.string().optional(),
     tiktok: Yup.string().optional(),
-    phonePrefix: Yup.number().when('phone', {
-        is: (val: string) => val && val.length > 0,
-        then: (schema) => schema.required('Ingrese un prefijo'),
-        otherwise: (schema) => schema.optional(),
-    }),
-    phone: Yup.number().optional().min(7, "Mínimo 7 dígitos")
+    phonePrefix: Yup.string()
+        .test("prefix-required", "Falta prefijo", function (value) {
+            const { phone } = this.parent;
+            return !(phone && !value);
+        })
+        .test("is-number", "Solo números", (val) => !val || /^[0-9]+$/.test(val))
+        .optional(),
+    phone: Yup.string()
+        .test("phone-required", "Falta número", function (value) {
+            const { phonePrefix } = this.parent;
+            return !(phonePrefix && !value);
+        })
+        .test("is-number", "Solo números", (val) => !val || /^[0-9]+$/.test(val))
+        .test("phone-min", "Mínimo 7 dígitos", (val) => !val || val.length >= 7)
+        .optional(),
 });
 
 export default function StoreAddModal({ user_id, isOpen, setIsOpen, menusCount, userPlan }: { user_id: string, isOpen: boolean, setIsOpen: (isOpen: boolean) => void, menusCount: number, userPlan?: string }) {
@@ -250,7 +259,7 @@ export default function StoreAddModal({ user_id, isOpen, setIsOpen, menusCount, 
                                                         <Field
                                                             id="location"
                                                             name="location"
-                                                            maxLength={20}
+                                                            maxLength={40}
                                                             type="text"
                                                             placeholder="Av. Alvear 123"
                                                             className="block w-full pl-8 pr-4 py-3 rounded-lg border border-gray-300 focus:ring-2 focus:ring-primary focus:border-primary outline-none transition-all resize-none"
@@ -316,15 +325,15 @@ export default function StoreAddModal({ user_id, isOpen, setIsOpen, menusCount, 
                                                 <div className="flex flex-col gap-3">
                                                     <div className="flex items-center gap-3">
                                                         <span className="w-8 text-xl text-gray-700"><FaInstagram /></span>
-                                                        <Field name="instagram" type="text" maxLength={15} placeholder="@tu_usuario" className="block flex-1 px-4 py-2 rounded-lg border border-gray-300 focus:ring-2 focus:ring-primary focus:border-primary outline-none transition-all" />
+                                                        <Field name="instagram" type="text" maxLength={30} placeholder="@tu_usuario" className="block flex-1 px-4 py-2 rounded-lg border border-gray-300 focus:ring-2 focus:ring-primary focus:border-primary outline-none transition-all" />
                                                     </div>
                                                     <div className="flex items-center gap-3">
                                                         <span className="w-8 text-xl text-gray-700"><FaFacebook /></span>
-                                                        <Field name="facebook" type="text" maxLength={15} placeholder="Nombre de usuario" className="block flex-1 px-4 py-2 rounded-lg border border-gray-300 focus:ring-2 focus:ring-primary focus:border-primary outline-none transition-all" />
+                                                        <Field name="facebook" type="text" maxLength={30} placeholder="Nombre de usuario" className="block flex-1 px-4 py-2 rounded-lg border border-gray-300 focus:ring-2 focus:ring-primary focus:border-primary outline-none transition-all" />
                                                     </div>
                                                     <div className="flex items-center gap-3">
                                                         <span className="w-8 text-xl text-gray-700"><FaTiktok /></span>
-                                                        <Field name="tiktok" type="text" maxLength={15} placeholder="@tu_usuario" className="block flex-1 px-4 py-2 rounded-lg border border-gray-300 focus:ring-2 focus:ring-primary focus:border-primary outline-none transition-all" />
+                                                        <Field name="tiktok" type="text" maxLength={30} placeholder="@tu_usuario" className="block flex-1 px-4 py-2 rounded-lg border border-gray-300 focus:ring-2 focus:ring-primary focus:border-primary outline-none transition-all" />
                                                     </div>
                                                 </div>
                                             </div>

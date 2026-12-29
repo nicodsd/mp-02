@@ -12,6 +12,7 @@ import SaveChangesBar from "@/src/components/user-settings/SaveChangesBar";
 import PauseMenuSection from "@/src/components/user-settings/PauseMenuSection";
 import QrAndShareSection from "@/src/components/user-settings/QrAndShareSection";
 import { logoutUser } from "@/src/utils/logout";
+import { slugify } from "@/src/utils/slugify";
 import {
   EditableFieldKey,
   EditStates,
@@ -227,11 +228,20 @@ const UserSettings = ({ user: initialUser }: { user: any }) => {
         return;
       }
       if (data.success) {
-        if (data.user) await updateUserCookie(data.user);
+        if (data.user) {
+          const userUpdatePayload =
+            typeof data.user === "object"
+              ? { ...data.user, ...(data.slug ? { slug: data.slug } : {}) }
+              : { name: String(data.user).replace(/"/g, ""), ...(data.slug ? { slug: data.slug } : {}) };
+          await updateUserCookie(userUpdatePayload);
+        }
         if (data.menu) await updateMenuCookie(data.menu);
 
         const localUpdates: Record<string, any> = {};
-        if (editStates.name) localUpdates.name = name;
+        if (editStates.name) {
+          localUpdates.name = name.trim();
+          localUpdates.slug = data.slug || slugify(name);
+        }
         if (editStates.description) localUpdates.description = description;
         if (editStates.schedule) localUpdates.schedule = schedule;
         if (editStates.location) localUpdates.location = location;
@@ -243,6 +253,7 @@ const UserSettings = ({ user: initialUser }: { user: any }) => {
           Object.assign(localUpdates, data.user);
         else if (typeof data.user === "string")
           localUpdates.name = data.user.replace(/"/g, "");
+        if (data.slug) localUpdates.slug = data.slug;
         if (typeof data.menu === "object")
           Object.assign(localUpdates, data.menu);
 

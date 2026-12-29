@@ -5,6 +5,7 @@ import crypto from "crypto";
 import fs from "fs/promises";
 import path from "path";
 import { URI } from "@/src/lib/const";
+import { slugify } from "@/src/utils/slugify";
 import type {
     OrderPayload,
     OrderStatus,
@@ -355,7 +356,7 @@ async function fetchOfficialMenuFoods(params: {
 
     try {
         if (params.businessName && params.userId !== "ejemplo") {
-            const slug = encodeURIComponent(params.businessName.trim().replace(/\s+/g, "-"));
+            const slug = slugify(params.businessName);
             const res = await fetch(`${URI}/menu/${slug}`, {
                 cache: "no-store",
             });

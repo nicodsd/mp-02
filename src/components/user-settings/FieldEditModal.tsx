@@ -13,6 +13,7 @@ import {
 } from "react-icons/fa";
 import { TbNotes } from "react-icons/tb";
 import { EditableFieldKey } from "./types";
+import { slugify } from "@/src/utils/slugify";
 
 interface FieldEditModalProps {
   activeField: EditableFieldKey | null;
@@ -38,7 +39,6 @@ const FIELD_METADATA: Record<
   name: {
     titleName: "Nombre",
     maxLength: 25,
-    sanitize: (val) => val.replace(/[^a-zA-Z0-9\s-_]/g, ""),
   },
   description: {
     titleName: "Descripción",
@@ -180,6 +180,14 @@ const FieldEditModal: React.FC<FieldEditModalProps> = ({
               </button>
             )}
           </div>
+          {activeField === "name" && currentValue.trim().length > 0 && (
+            <p className="text-xs text-gray-500 mt-2">
+              Tu enlace será:{" "}
+              <span className="font-mono text-gray-700">
+                /menu-digital/{slugify(currentValue) || "..."}
+              </span>
+            </p>
+          )}
         </div>
       </div>
     </div>

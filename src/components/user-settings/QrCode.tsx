@@ -2,6 +2,7 @@
 import { useRef, useState } from "react";
 import { QRCodeCanvas } from "qrcode.react";
 import { NEXT_PUBLIC_URL } from "@/src/lib/const";
+import { slugify } from "@/src/utils/slugify";
 import { Download, Check, ExternalLink, Copy } from "lucide-react";
 
 interface QrButtonProps {
@@ -21,7 +22,8 @@ export default function QrModalsGenerator({ user, logoUrl }: QrButtonProps) {
   const [selectedTemplate, setSelectedTemplate] = useState(TEMPLATES[0]);
 
   const qrCanvasRef = useRef<HTMLCanvasElement>(null);
-  const url = `${NEXT_PUBLIC_URL}/menu-digital/${encodeURIComponent(user?.name?.trim().replace(/\s+/g, "-"))}`;
+  const menuSlug = user?.slug || slugify(user?.name);
+  const url = `${NEXT_PUBLIC_URL}/menu-digital/${menuSlug}`;
 
   const handleCopyUrl = async () => {
     try {

@@ -37,6 +37,7 @@ import { logoutUser } from "@/src/utils/logout";
 import { motion } from "framer-motion";
 import Link from "next/link";
 import { useFoodStore } from "@/src/lib/useFoodStore";
+import { slugify } from "@/src/utils/slugify";
 import { getLocalOrders, fetchOrdersForBusiness, subscribeToOrders } from "@/src/utils/orders";
 
 export default function PanelUser({
@@ -68,7 +69,7 @@ export default function PanelUser({
   const searchParams = useSearchParams();
   const seccion = searchParams.get("seccion");
   const preapprovalId = searchParams.get("preapproval_id");
-  const menuSlug = user?.name ? encodeURIComponent(user.name.trim().replace(/\s+/g, "-")) : "";
+  const menuSlug = user?.slug || (user?.name ? slugify(user.name) : "");
   const menuUrl = menuSlug ? `/menu-digital/${menuSlug}` : "#";
 
   // Definición estática del menú para evitar que cambie su referencia

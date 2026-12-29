@@ -34,6 +34,7 @@ type MenuProps = {
   tiktok: string;
   phone: string;
   name: string;
+  slug?: string;
   plan: string;
   description: string;
   template_id: string;
@@ -151,7 +152,7 @@ export default function Menu({ data, template, example }: { data: MenuProps, tem
         onClose={() => setSharingFood(null)}
         food={sharingFood}
         restaurantName={data.name}
-        restaurantSlug={data.name}
+        restaurantSlug={data.slug || data.name}
         template={template}
       />
 

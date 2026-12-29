@@ -7,6 +7,7 @@ import { useFoodStore } from "@/src/lib/useFoodStore";
 import { DndContext, closestCenter, KeyboardSensor, PointerSensor, useSensor, useSensors, DragEndEvent } from "@dnd-kit/core";
 import { arrayMove, SortableContext, sortableKeyboardCoordinates, verticalListSortingStrategy, rectSortingStrategy } from "@dnd-kit/sortable";
 import { FoodCategoryIcon, getCategoryIconFromFoods } from "@/src/components/icons/foods";
+import EmptyPlatesState from "../../dashboard_comps/menuItems/EmptyPlatesState";
 
 // Importamos los componentes
 import { SelectionToolbar } from "@/src/components/dashboard/components/dishComponents/SelectionToolbar";
@@ -210,9 +211,7 @@ export default function RenderSortCards({
                 <div className="flex flex-col gap-5 overflow-y-auto overflow-x-hidden pt-3 md:p-2 rounded-xl w-full min-w-0">
                     {foods.length === 0 ? (
                         <div className="flex justify-center items-center h-full">
-                            <span className="text-center text-gray-600 py-24 text-sm font-medium">
-                                No hay platos que mostrar
-                            </span>
+                            <EmptyPlatesState type={"empty"} />
                         </div>
                     ) : (
                         <DndContext id={dndContextId} sensors={sensors} collisionDetection={closestCenter} onDragEnd={handleDragEnd}>

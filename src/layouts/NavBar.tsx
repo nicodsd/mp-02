@@ -226,10 +226,9 @@ export default function NavBar({
               className="absolute inset-0 w-full h-full object-cover object-center"
             />
           )}
-          {bttn && (
+          {bttn && !user && (
             <div className={`absolute inset-0 ${canShowCover ? "" : "bg-black/35"}`} />
-          )
-          }
+          )}
           {!isSpecialState && (
             <div className={`absolute inset-0 ${canShowCover ? "bg-black/35" : ""}`} />
           )}

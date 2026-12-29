@@ -1,6 +1,7 @@
 "use client";
 import { FaMapMarkerAlt } from "react-icons/fa";
 import Image from "next/image";
+import { slugify } from "@/src/utils/slugify";
 interface SelectStoreModalProps {
     isOpen: boolean;
     storeId: string;
@@ -25,13 +26,15 @@ export default function SelectStoreModal({
 
     if (!isOpen || !isPremium) return null;
 
+    const userSlug = user?.slug || slugify(user?.name);
+
     const handleShare = () => {
         if (!isPremium) return;
         const isCentral = menu?.menuEnlisted === 0;
-        const identifier = menu?.menuEnlisted ?? (menu?.location ? menu.location.replace(/\s+/g, '-') : menu._id);
+        const identifier = menu?.menuEnlisted ?? (menu?.location ? slugify(menu.location) : menu._id);
         const link = isCentral
-            ? `${window.location.origin}/menu-digital/${user?.name}`
-            : `${window.location.origin}/menu-digital/${user?.name}/${identifier}`;
+            ? `${window.location.origin}/menu-digital/${userSlug}`
+            : `${window.location.origin}/menu-digital/${userSlug}/${identifier}`;
         navigator.clipboard.writeText(link);
         alert("¡Enlace de la sucursal copiado al portapapeles!");
     };
@@ -39,10 +42,10 @@ export default function SelectStoreModal({
     const handleEnter = () => {
         if (!isPremium) return;
         const isCentral = menu?.menuEnlisted === 0;
-        const identifier = menu?.menuEnlisted ?? (menu?.location ? menu.location.replace(/\s+/g, '-') : menu._id);
+        const identifier = menu?.menuEnlisted ?? (menu?.location ? slugify(menu.location) : menu._id);
         const link = isCentral
-            ? `/menu-digital/${user?.name}`
-            : `/menu-digital/${user?.name}/${identifier}`;
+            ? `/menu-digital/${userSlug}`
+            : `/menu-digital/${userSlug}/${identifier}`;
         window.open(link, "_blank");
     };
     //console.log("menu", menu);
