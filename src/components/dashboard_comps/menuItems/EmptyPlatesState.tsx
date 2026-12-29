@@ -60,7 +60,7 @@ export default function EmptyPlatesState({
     return (
         <div className="flex flex-col items-center justify-center py-16 px-6 text-center">
             <div className="flex items-center justify-center mb-4 text-orange-500/30">
-                <MdRestaurantMenu size={45} />
+                <MdRestaurantMenu size={80} />
             </div>
             <h3 className="text-lg font-semibold text-zinc-900">
                 Todavía no cargaste platos
